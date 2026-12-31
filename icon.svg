@@ -1,0 +1,20 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b83b5e"/>
+      <stop offset="100%" stop-color="#5a1230"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="40%" r="45%">
+      <stop offset="0%" stop-color="#ffb6c9" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffb6c9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
+  <ellipse cx="256" cy="215" rx="170" ry="150" fill="url(#glow)"/>
+  <g transform="translate(256 255)">
+    <path d="M0 110 C-20 92 -120 30 -120 -35 C-120 -90 -80 -130 -25 -130 C10 -130 35 -112 0 -78 C-35 -112 -10 -130 25 -130 C80 -130 120 -90 120 -35 C120 30 20 92 0 110 Z" fill="#fff1f4"/>
+    <path d="M0 110 C-20 92 -120 30 -120 -35 C-120 -90 -80 -130 -25 -130 C10 -130 35 -112 0 -78 C-35 -112 -10 -130 25 -130 C80 -130 120 -90 120 -35 C120 30 20 92 0 110 Z" fill="none" stroke="#f6d9a8" stroke-width="5" opacity="0.9"/>
+  </g>
+  <text x="256" y="430" font-family="Georgia,serif" font-size="52" fill="#fde8ee" text-anchor="middle" font-weight="700">G &amp; A</text>
+  <text x="256" y="468" font-family="Georgia,serif" font-size="26" fill="#f6d9a8" text-anchor="middle" font-style="italic">Nuestro Amor</text>
+</svg>

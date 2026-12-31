@@ -1,0 +1,744 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#b83b5e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="Contador de nuestro noviazgo y matrimonio de Gabriel y Alejandra, con amor." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <title>Gabriel & Alejandra - Nuestro Amor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg1: #2b0a1a;
+      --bg2: #6d1a3a;
+      --bg3: #b83b5e;
+      --rose: #f7a8b8;
+      --rose-light: #ffd6de;
+      --gold: #f6d9a8;
+      --cream: #fff7f8;
+      --card: rgba(255, 255, 255, 0.10);
+      --card-border: rgba(255, 255, 255, 0.22);
+      --shadow: 0 20px 60px rgba(0,0,0,0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { min-height: 100%; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--cream);
+      background: radial-gradient(ellipse at top, #8a2448 0%, var(--bg2) 35%, var(--bg1) 100%);
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Ambient glow */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::before {
+      width: 280px; height: 280px;
+      background: #ff8fb1;
+      top: -60px; left: -40px;
+    }
+    body::after {
+      width: 320px; height: 320px;
+      background: #f6c28b;
+      bottom: 10%; right: -80px;
+    }
+
+    /* Floating hearts canvas layer */
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .heart {
+      position: absolute;
+      bottom: -60px;
+      color: rgba(255, 182, 198, 0.55);
+      animation: floatUp linear forwards;
+      text-shadow: 0 6px 18px rgba(0,0,0,0.18);
+      will-change: transform, opacity;
+      user-select: none;
+    }
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      10% { opacity: 0.85; }
+      90% { opacity: 0.35; }
+      100% {
+        transform: translateY(-115vh) translateX(var(--drift)) rotate(var(--rot)) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 28px 18px 40px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .top-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      font-size: 11px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--rose-light);
+      margin-top: 10px;
+      backdrop-filter: blur(6px);
+    }
+    .top-badge .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #ffb6c9;
+      box-shadow: 0 0 10px #ff8fb1;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.7); opacity: 1; }
+    }
+
+    .hero {
+      text-align: center;
+      margin: 26px 0 10px;
+      padding: 10px 6px;
+    }
+    .hero .kicker {
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--rose-light);
+      margin-bottom: 14px;
+      font-weight: 400;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(38px, 9vw, 64px);
+      line-height: 1.05;
+      font-weight: 700;
+      color: #fff6f8;
+      text-shadow: 0 8px 30px rgba(0,0,0,0.25);
+      margin-bottom: 14px;
+    }
+    .hero h1 .script {
+      display: block;
+      font-style: italic;
+      font-weight: 500;
+      color: var(--gold);
+      font-size: 0.62em;
+      margin-top: 10px;
+      letter-spacing: 0.5px;
+    }
+    .hero .subtitle {
+      font-size: 14px;
+      color: rgba(255, 240, 243, 0.88);
+      line-height: 1.8;
+      max-width: 520px;
+      margin: 0 auto;
+      font-weight: 300;
+    }
+
+    .main-heart {
+      margin: 18px auto 6px;
+      width: 86px;
+      height: 86px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    .main-heart .glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, rgba(255,140,170,0.55) 0%, rgba(255,140,170,0) 70%);
+      border-radius: 50%;
+      filter: blur(4px);
+      animation: heartbeat 1.6s ease-in-out infinite;
+    }
+    .main-heart .icon {
+      font-size: 54px;
+      filter: drop-shadow(0 10px 22px rgba(184, 59, 94, 0.55));
+      animation: heartbeat 1.6s ease-in-out infinite;
+      position: relative;
+      z-index: 1;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      10% { transform: scale(1.12); }
+      20% { transform: scale(1); }
+      30% { transform: scale(1.18); }
+      45% { transform: scale(1); }
+    }
+
+    /* Phrase card */
+    .phrase-card {
+      width: 100%;
+      margin: 18px 0 10px;
+      padding: 22px 22px 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.13), rgba(255,255,255,0.06));
+      border: 1px solid rgba(255, 246, 230, 0.28);
+      border-radius: 20px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      min-height: 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .phrase-card .quote-mark {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 28px;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 6px;
+      opacity: 0.9;
+    }
+    .phrase-card .phrase {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(18px, 4.2vw, 24px);
+      line-height: 1.6;
+      color: #fff6f8;
+      font-style: italic;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      max-width: 560px;
+    }
+    .phrase-card .phrase.fading {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    .phrase-card .phrase-author {
+      margin-top: 10px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 220, 228, 0.75);
+    }
+
+    /* Counter cards */
+    .counter-card {
+      width: 100%;
+      margin-top: 20px;
+      padding: 26px 20px 22px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 26px;
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .counter-card::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: 10%; right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #f6cfa0, #ffb6c9, #f6cfa0, transparent);
+      border-radius: 2px;
+      opacity: 0.9;
+    }
+    .counter-card.marriage::before {
+      background: linear-gradient(90deg, transparent, #ffdca8, #ffe8bf, #ffdca8, transparent);
+    }
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .card-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .card-label .line {
+      width: 18px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.8;
+    }
+    .card-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(26px, 6vw, 34px);
+      color: #fff8f9;
+      line-height: 1.15;
+    }
+    .card-title span {
+      color: var(--rose);
+      font-style: italic;
+    }
+    .marriage .card-title span { color: var(--gold); }
+    .since-badge {
+      background: rgba(0,0,0,0.18);
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 10px 14px;
+      border-radius: 14px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .since-badge .since-label {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: rgba(255,220,228,0.75);
+      margin-bottom: 4px;
+    }
+    .since-badge .since-date {
+      font-size: 13px;
+      color: #fff3f5;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .time-box {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 16px 8px 14px;
+      text-align: center;
+      min-width: 0;
+    }
+    .time-box .value {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(28px, 7vw, 42px);
+      font-weight: 700;
+      color: #fffaf8;
+      line-height: 1;
+      display: block;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    }
+    .time-box .value.seconds {
+      color: var(--rose-light);
+      transition: transform 0.2s ease;
+    }
+    .marriage .time-box .value.seconds { color: #ffe6b8; }
+    .time-box .unit {
+      display: block;
+      margin-top: 8px;
+      font-size: 9px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: rgba(255, 225, 232, 0.8);
+      font-weight: 500;
+    }
+
+    .total-row {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(255,255,255,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+    .total-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: rgba(184, 59, 94, 0.28);
+      border: 1px solid rgba(255, 182, 198, 0.22);
+      border-radius: 999px;
+      font-size: 13px;
+      color: #fff0f3;
+    }
+    .marriage .total-pill {
+      background: rgba(246, 217, 168, 0.14);
+      border-color: rgba(246, 217, 168, 0.25);
+    }
+    .total-pill strong {
+      font-weight: 600;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+    .total-pill .heart-mini { font-size: 14px; }
+
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      padding: 20px 10px 10px;
+      color: rgba(255, 230, 235, 0.78);
+    }
+    .footer .footer-hearts {
+      font-size: 18px;
+      letter-spacing: 10px;
+      margin-bottom: 12px;
+      display: block;
+      color: #ffbfd0;
+    }
+    .footer p {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      font-style: italic;
+      color: #fff1f4;
+      margin-bottom: 8px;
+    }
+    .footer .small {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 220, 228, 0.6);
+      margin-top: 10px;
+    }
+
+    /* Small screens */
+    @media (max-width: 420px) {
+      .app { padding: 22px 14px 34px; }
+      .counter-card { padding: 22px 14px 18px; border-radius: 22px; }
+      .time-box { padding: 14px 4px 12px; border-radius: 14px; }
+      .time-box .unit { font-size: 8px; letter-spacing: 1.2px; }
+      .since-badge { width: 100%; text-align: left; }
+      .card-head { gap: 10px; }
+      .phrase-card { padding: 20px 16px; }
+    }
+
+    @media (min-width: 700px) {
+      .timer-grid { gap: 14px; }
+      .time-box { padding: 20px 10px 16px; }
+      .counter-card { padding: 30px 28px 26px; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .heart, .main-heart .icon, .main-heart .glow, .top-badge .dot { animation: none !important; }
+      .phrase-card .phrase { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+  <main class="app">
+    <div class="top-badge"><span class="dot"></span> Gabriel &amp; Alejandra</div>
+
+    <header class="hero">
+      <p class="kicker">Nuestra historia de amor</p>
+      <h1>
+        Gabriel <span style="color:var(--rose); font-size:0.7em;">&amp;</span> Alejandra
+        <span class="script">contando cada momento juntos</span>
+      </h1>
+      <p class="subtitle">
+        Cada segundo a tu lado suma una vida más bonita. Este reloj no se detiene,
+        igual que lo que sentimos el uno por el otro.
+      </p>
+    </header>
+
+    <div class="main-heart" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="icon">❤</div>
+    </div>
+
+    <section class="phrase-card" aria-label="Frase romántica">
+      <div class="quote-mark">“</div>
+      <p class="phrase" id="phrase">Eres mi lugar favorito en el mundo.</p>
+      <div class="phrase-author">♥ Gabriel &amp; Alejandra ♥</div>
+    </section>
+
+    <!-- NOVIAZGO -->
+    <section class="counter-card courtship" aria-label="Contador de noviazgo">
+      <div class="card-head">
+        <div>
+          <div class="card-label"><span class="line"></span> Desde que empezó todo</div>
+          <h2 class="card-title">Nuestro <span>Noviazgo</span></h2>
+        </div>
+        <div class="since-badge">
+          <span class="since-label">Comenzó el</span>
+          <span class="since-date">06 de agosto de 2022</span>
+        </div>
+      </div>
+
+      <div class="timer-grid">
+        <div class="time-box">
+          <span class="value" id="n-years">0</span>
+          <span class="unit">Años</span>
+        </div>
+        <div class="time-box">
+          <span class="value" id="n-months">0</span>
+          <span class="unit">Meses</span>
+        </div>
+        <div class="time-box">
+          <span class="value" id="n-days">0</span>
+          <span class="unit">Días</span>
+        </div>
+        <div class="time-box">
+          <span class="value" id="n-hours">00</span>
+          <span class="unit">Horas</span>
+        </div>
+        <div class="time-box">
+          <span class="value" id="n-minutes">00</span>
+          <span class="unit">Minutos</span>
+        </div>
+        <div class="time-box">
+          <span class="value seconds" id="n-seconds">00</span>
+          <span class="unit">Segundos</span>
+        </div>
+      </div>
+
+      <div class="total-row">
+        <div class="total-pill">
+          <span class="heart-mini">♡</span>
+          <span><strong id="n-total-days">0</strong> días de amor</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATRIMONIO -->
+    <section class="counter-card marriage" aria-label="Contador de matrimonio">
+      <div class="card-head">
+        <div>
+          <div class="card-label"><span class="line"></span> Para toda la vida</div>
+          <h2 class="card-title">Nuestro <span>Matrimonio</span></h2>
+        </div>
+        <div class="since-badge">
+          <span class="since-label">Nos casamos el</span>
+          <span class="since-date">12 de diciembre de 2025</span>
+        </div>
+      </div>
+
+      <div class="timer-grid">
+        <div class="time-box">
+          <span class="value" id="m-years">0</span>
+          <span class="unit">Años</span>
+        </div>
+        <div class="time-box">
+          <span class="value" id="m-months">0</span>
+          <span class="unit">Meses</span>
+        </div>
+        <div class="time-box">
+          <span class="value" id="m-days">0</span>
+          <span class="unit">Días</span>
+        </div>
+        <div class="time-box">
+          <span class="value" id="m-hours">00</span>
+          <span class="unit">Horas</span>
+        </div>
+        <div class="time-box">
+          <span class="value" id="m-minutes">00</span>
+          <span class="unit">Minutos</span>
+        </div>
+        <div class="time-box">
+          <span class="value seconds" id="m-seconds">00</span>
+          <span class="unit">Segundos</span>
+        </div>
+      </div>
+
+      <div class="total-row">
+        <div class="total-pill">
+          <span class="heart-mini">❤</span>
+          <span><strong id="m-total-days">0</strong> días de matrimonio</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span class="footer-hearts" aria-hidden="true">♥ ♥ ♥</span>
+      <p>Y lo mejor todavía está por venir...</p>
+      <div class="small">Gabriel ❤ Alejandra · Hecho con amor</div>
+    </footer>
+  </main>
+
+  <script>
+    // Registrar Service Worker (para funcionar como app/PWA)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // ==========================
+    // FECHAS IMPORTANTES
+    // ==========================
+    // Noviazgo: 06 de agosto de 2022 (hora local)
+    const NOVIAZGO = new Date(2022, 7, 6, 0, 0, 0); // Mes 7 = agosto (0-indexado)
+    // Matrimonio: 12 de diciembre de 2025 (hora local)
+    const MATRIMONIO = new Date(2025, 11, 12, 0, 0, 0); // Mes 11 = diciembre
+
+    // ==========================
+    // CÁLCULO DE TIEMPO TRANSCURRIDO
+    // (años, meses, días, horas, minutos, segundos reales de calendario)
+    // ==========================
+    function diffCalendar(from, to) {
+      if (to < from) {
+        return { years: 0, months: 0, days: 0, hours: 0, minutes: 0, seconds: 0, totalDays: 0 };
+      }
+
+      let years = to.getFullYear() - from.getFullYear();
+      let months = to.getMonth() - from.getMonth();
+      let days = to.getDate() - from.getDate();
+      let hours = to.getHours() - from.getHours();
+      let minutes = to.getMinutes() - from.getMinutes();
+      let seconds = to.getSeconds() - from.getSeconds();
+
+      if (seconds < 0) { seconds += 60; minutes -= 1; }
+      if (minutes < 0) { minutes += 60; hours -= 1; }
+      if (hours < 0)   { hours += 24; days -= 1; }
+
+      if (days < 0) {
+        // Días del mes anterior al mes "actual" del destino
+        const prevMonth = new Date(to.getFullYear(), to.getMonth(), 0);
+        days += prevMonth.getDate();
+        months -= 1;
+      }
+
+      if (months < 0) { months += 12; years -= 1; }
+
+      const totalDays = Math.floor((to - from) / (1000 * 60 * 60 * 24));
+      return { years, months, days, hours, minutes, seconds, totalDays };
+    }
+
+    function pad(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    // ==========================
+    // ACTUALIZAR CONTADORES
+    // ==========================
+    function updateCounter(prefix, startDate, now) {
+      const d = diffCalendar(startDate, now);
+      document.getElementById(prefix + '-years').textContent = d.years;
+      document.getElementById(prefix + '-months').textContent = d.months;
+      document.getElementById(prefix + '-days').textContent = d.days;
+      document.getElementById(prefix + '-hours').textContent = pad(d.hours);
+      document.getElementById(prefix + '-minutes').textContent = pad(d.minutes);
+      document.getElementById(prefix + '-seconds').textContent = pad(d.seconds);
+      document.getElementById(prefix + '-total-days').textContent = d.totalDays.toLocaleString('es-ES');
+    }
+
+    function tick() {
+      const now = new Date();
+      updateCounter('n', NOVIAZGO, now);
+      updateCounter('m', MATRIMONIO, now);
+    }
+
+    tick();
+    setInterval(tick, 1000);
+
+    // ==========================
+    // FRASES ROMÁNTICAS
+    // ==========================
+    const phrases = [
+      "Eres mi lugar favorito en el mundo.",
+      "Contigo, cada día vale la pena.",
+      "Mi mejor decisión fue caminar a tu lado.",
+      "Tu amor es mi hogar.",
+      "Desde que llegaste, todo tiene más sentido.",
+      "Eres mi hoy y todos mis mañanas.",
+      "A tu lado aprendí lo bonito que es amar.",
+      "Nuestro amor es mi historia favorita.",
+      "Cada segundo contigo es un regalo.",
+      "Te elegiría una y mil veces más.",
+      "Juntos somos mi definición de felicidad.",
+      "Gracias por hacer de mi vida algo hermoso.",
+      "Lo nuestro no se mide en tiempo, se siente en el alma.",
+      "Eres el sueño que no quiero dejar de soñar.",
+      "Amarte es lo más bonito que me ha pasado."
+    ];
+
+    let phraseIndex = 0;
+    const phraseEl = document.getElementById('phrase');
+
+    function rotatePhrase() {
+      phraseEl.classList.add('fading');
+      setTimeout(() => {
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        phraseEl.textContent = phrases[phraseIndex];
+        phraseEl.classList.remove('fading');
+      }, 600);
+    }
+
+    setInterval(rotatePhrase, 5000);
+
+    // ==========================
+    // CORAZONES FLOTANTES
+    // ==========================
+    const heartsContainer = document.getElementById('hearts');
+    const heartSymbols = ['❤', '♥', '♡', '❥', '❤'];
+    const maxHearts = 26;
+
+    function spawnHeart() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (heartsContainer.children.length > maxHearts) return;
+
+      const heart = document.createElement('span');
+      heart.className = 'heart';
+      heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+
+      const size = 14 + Math.random() * 26;
+      const left = Math.random() * 100;
+      const duration = 8 + Math.random() * 9;
+      const drift = (Math.random() * 120 - 60).toFixed(0) + 'px';
+      const rot = (Math.random() * 80 - 40).toFixed(0) + 'deg';
+      const delay = Math.random() * 1.5;
+
+      heart.style.left = left + 'vw';
+      heart.style.fontSize = size + 'px';
+      heart.style.animationDuration = duration + 's';
+      heart.style.animationDelay = delay + 's';
+      heart.style.setProperty('--drift', drift);
+      heart.style.setProperty('--rot', rot);
+      heart.style.opacity = (0.25 + Math.random() * 0.45).toFixed(2);
+
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, (duration + delay) * 1000 + 200);
+    }
+
+    // Sembrar algunos al inicio
+    for (let i = 0; i < 10; i++) {
+      setTimeout(spawnHeart, i * 450);
+    }
+    setInterval(spawnHeart, 900);
+  </script>
+</body>
+</html>
+
